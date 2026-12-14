@@ -1684,9 +1684,7 @@ document.addEventListener("toggle",function(e){var d=e.target;if(d&&d.tagName===
 
 /* Photos produits : vitrine 3D */
 function vfDecor(vf){if(vf.dataset.v3)return;vf.dataset.v3="1";var g=document.createElement("i");g.className="g3";vf.appendChild(g);
- var img=vf.querySelector("img");if(!img)return;var b=document.createElement("button");b.type="button";b.className="v3b";b.setAttribute("aria-label","Voir la photo en 3D");
- b.innerHTML='<svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>Vue 3D';
- b.addEventListener("click",function(e){e.preventDefault();e.stopPropagation();var cap=vf.parentNode&&vf.parentNode.querySelector(".vc"),ct=cap?Array.prototype.map.call(cap.children,function(c){return c.textContent.trim()}).filter(Boolean).join(" · "):"";open3d(img.currentSrc||img.src,img.alt,ct)});vf.appendChild(b)}
+}
 function bindVis(v){if(v.dataset.v3)return;v.dataset.v3="1";if(!RM3)bindTilt(v)}
 
 /* Visionneuse */
